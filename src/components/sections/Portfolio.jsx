@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { PORTFOLIO } from '../../data/site'
 import Reveal, { Item } from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
@@ -31,9 +31,6 @@ export default function Portfolio() {
             <Item key={p.src}>
               <button onClick={() => setIndex(i)} aria-label={`Buka gambar: ${p.title}`} className="group relative block aspect-square w-full overflow-hidden rounded-2xl bg-slate-200">
                 <SafeImage src={p.src} alt={p.alt} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-dnavy/90 to-transparent px-4 pb-4 pt-10 text-left text-sm font-semibold text-white">
-                  {p.title}<Maximize2 size={17} className="opacity-0 transition-opacity group-hover:opacity-100" />
-                </span>
               </button>
             </Item>
           ))}
