@@ -1,94 +1,106 @@
-/* ===== DATA: INFO BISNIS (ubah di sini) ===== */
+const imageAsset = (fileName) => `${import.meta.env.BASE_URL}images/${fileName}`
+
 export const SITE = {
-  name: 'MontirDinamo.com',
-  phone: '0899 0099 301',
-  wa: '628990099301',
-  since: 2004,
-  rating: '4.9',
-  reviews: '80+',
-  customers: '1.300+',
-  hours: 'Senin - Minggu, 09.00 - 17.00',
-  area: 'Kota Bandung, Cimahi, dan Kab. Bandung',
-  instagram: { label: '@servicedinamomobilpanggilan', url: 'https://www.instagram.com/servicedinamomobilpanggilan/' },
-  tiktok: { label: '@servicedinamobandung', url: 'https://www.tiktok.com/@servicedinamobandung' },
-  gmaps: 'https://maps.app.goo.gl/ug6BbHgKWEnTFroj8',
-  mapEmbed: 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d506887.5698852999!2d107.5569075!3d-7.0023186!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e92cf4b6c571%3A0x196b1bd24ec69259!2sService%20Dinamo%20Panggilan%20-%20MONTIRDINAMO.COM!5e0!3m2!1sid!2sid!4v1683787850738!5m2!1sid!2sid',
+  name: 'Service Dinamo Bandung 308',
+  phone: '+62 895-3746-30011',
+  wa: '62895374630011',
+  address: 'Jl. Ibu Kartini, Cinunuk, Kec. Cileunyi, Kabupaten Bandung, Jawa Barat 40624.',
+  area: 'Silakan hubungi kami melalui WhatsApp untuk memastikan ketersediaan layanan panggilan di lokasi Anda.',
+  hours: 'Informasi jam operasional dapat dikonfirmasi melalui WhatsApp.',
+  gmaps: 'https://www.google.com/maps/place/Bengkel+dinamo+Yanto+308/@-6.9356861,107.7274533,700m/data=!3m2!1e3!4b1!4m6!3m5!1s0x2e68c3f9516b407b:0x495734ea070045c5!8m2!3d-6.9356861!4d107.7274533!16s%2Fg%2F11flbrkxc8?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
+  mapEmbed: 'https://www.google.com/maps?q=Bengkel+dinamo+Yanto+308&ll=-6.9356861%2C107.7274533&z=17&output=embed',
 }
 
-/* ===== DATA: NAVIGASI ===== */
+export const LOGO_IMAGE = imageAsset('logo-pejuang-rupiah.png')
+
+export const WHATSAPP_MESSAGE = 'Halo Service Dinamo Bandung 308, saya ingin bertanya mengenai service dinamo kendaraan. Apakah bisa konsultasi?'
+
 export const NAV = [
   { label: 'Beranda', href: '#beranda' },
   { label: 'Layanan', href: '#layanan' },
   { label: 'Tentang Kami', href: '#tentang' },
-  { label: 'Portofolio', href: '#portofolio' },
-  { label: 'Testimoni', href: '#testimoni' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Keunggulan', href: '#keunggulan' },
+  { label: 'Kontak', href: '#kontak' },
+  { label: 'Lokasi', href: '#lokasi' },
 ]
 
-/* ===== DATA: LAYANAN (icon = nama ikon Lucide) ===== */
 export const SERVICES = [
-  { id: 'starter', icon: 'Zap', title: 'Dinamo Starter', short: 'Solusi mobil sulit distarter atau hanya bunyi cetak-cetek.',
-    about: ['Dinamo starter adalah motor listrik yang menyalakan mesin. Saat kunci diputar, aki mengirim arus ke starter untuk menggerakkan crankshaft, piston, dan part mesin lain hingga pembakaran dimulai.',
-            'Gejalanya mirip aki lemah. Untuk membedakan, coba nyalakan lampu, radio, dan klakson. Jika semuanya menyala, kemungkinan besar yang bermasalah adalah starter.'],
-    symptoms: ['Hanya bunyi cetak-cetek saat kunci diputar', 'Mesin sulit atau tidak mau menyala', 'Lampu, radio, dan klakson masih normal'] },
-  { id: 'alternator', icon: 'BatteryCharging', title: 'Dinamo Alternator', short: 'Atasi aki sering tekor, indikator aki menyala & lampu redup.',
-    about: ['Alternator (dinamo ampere) mengisi daya ke aki saat mesin hidup. Jika bermasalah, mobil hanya berjalan selama daya aki masih ada, lalu tidak bisa distarter.',
-            'Tegangan aki yang diukur dengan voltmeter biasanya berada di bawah 12,5 Volt.'],
-    symptoms: ['Aki mati dan tidak punya setrum', 'Lampu peringatan aki menyala di dashboard', 'Lampu mobil redup', 'Sound system, power window, dan power lock tidak berfungsi', 'Mesin mati saat kabel positif aki dilepas'] },
-  { id: 'extra', icon: 'Fan', title: 'Extra Fan Radiator', short: 'Cegah mesin overheat saat macet & jaga AC tetap dingin.',
-    about: ['Extra fan mendinginkan air radiator dan kondensor AC. Kipas bekerja otomatis, misalnya saat suhu mesin melewati 84°C atau saat AC dinyalakan.',
-            'Jika kipas mati, suhu mesin naik dan AC tidak dingin secara bersamaan.'],
-    symptoms: ['AC tidak dingin', 'Mesin overheat', 'Lampu check engine menyala', 'Lampu peringatan temperatur menyala', 'Sekring kipas putus'] },
-  { id: 'wiper', icon: 'CloudRain', title: 'Motor Wiper', short: 'Perbaikan sapuan kaca macet atau lemah demi keselamatan.',
-    about: ['Wiper membersihkan kaca depan (dan belakang pada beberapa tipe) dari kotoran dan air hujan. Sistem ini berkaitan langsung dengan keselamatan berkendara.',
-            'Saat hujan deras, wiper yang mati membuat pandangan terhalang dan risiko kecelakaan meningkat.'],
-    symptoms: ['Wiper macet atau tidak bergerak', 'Sapuan lemah atau tersendat', 'Wiper berhenti di tengah kaca'] },
+  {
+    id: 'alternator',
+    icon: 'BatteryCharging',
+    title: 'Dinamo Ampere (Alternator)',
+    short: 'Melayani pemeriksaan dan perbaikan dinamo ampere atau alternator.',
+    about: ['Melayani pemeriksaan dan perbaikan dinamo ampere atau alternator yang berfungsi mengisi daya aki ketika mesin kendaraan hidup.'],
+  },
+  {
+    id: 'starter',
+    icon: 'Zap',
+    title: 'Dinamo Starter',
+    short: 'Melayani pemeriksaan dan perbaikan dinamo starter yang mengalami gangguan.',
+    about: ['Melayani pemeriksaan dan perbaikan dinamo starter yang mengalami gangguan sehingga kendaraan sulit atau tidak dapat dinyalakan.'],
+  },
+  {
+    id: 'electrical',
+    icon: 'Cable',
+    title: 'Pemeriksaan dan Perbaikan Kelistrikan Dinamo',
+    short: 'Pemeriksaan kondisi komponen dinamo dan sistem kelistrikan kendaraan.',
+    about: ['Membantu memeriksa kondisi komponen dinamo dan sistem kelistrikan kendaraan untuk mengetahui penyebab terjadinya gangguan.'],
+  },
+  {
+    id: 'components',
+    icon: 'Wrench',
+    title: 'Pembersihan dan Penggantian Komponen',
+    short: 'Pembersihan dinamo dan penggantian komponen sesuai hasil pemeriksaan.',
+    about: ['Melakukan pembersihan bagian dinamo serta penggantian komponen yang mengalami kerusakan sesuai hasil pemeriksaan.'],
+  },
+  {
+    id: 'callout',
+    icon: 'MapPin',
+    title: 'Service Dinamo Panggilan',
+    short: 'Layanan panggilan tersedia selama lokasi masih dalam jangkauan layanan.',
+    about: ['Tidak sempat datang ke bengkel? Kami menyediakan layanan panggilan untuk membantu pelanggan yang membutuhkan perbaikan dinamo langsung di lokasi, selama masih dalam jangkauan layanan.'],
+  },
 ]
 
-/* ===== DATA: KEUNGGULAN HERO ===== */
 export const HERO_PERKS = [
-  { icon: 'Home', title: 'Home Service', text: 'Datang ke Lokasi' },
-  { icon: 'PackageCheck', title: 'Terima Beres', text: 'Alat & Part Siap' },
-  { icon: 'Car', title: 'Jepang & Korea', text: 'Semua Jenis Mobil' },
-  { icon: 'ShieldCheck', title: 'Bergaransi', text: 'Jaminan Kualitas' },
+  { icon: 'MapPin', title: 'Layanan Panggilan', text: 'Konfirmasi jangkauan via WhatsApp' },
+  { icon: 'MapPinned', title: 'Lokasi Bengkel', text: 'Cinunuk, Kabupaten Bandung' },
+  { icon: 'Wrench', title: 'Fokus Dinamo', text: 'Pemeriksaan dan perbaikan' },
+  { icon: 'MessageCircle', title: 'Konsultasi', text: 'Hubungi kami melalui WhatsApp' },
 ]
 
-/* ===== DATA: MENGAPA KAMI ===== */
 export const WHY = [
-  { icon: 'Award', title: 'Berpengalaman Sejak 2004', text: 'Pengalaman sejak 2004 mengasah akurasi diagnosa kami dalam menangani berbagai masalah dinamo.' },
-  { icon: 'MapPin', title: 'Layanan Kunjungan Lokasi', text: 'Tanpa derek atau ke bengkel. Kami datang dan memperbaiki langsung di tempat Anda dengan alat lengkap.' },
-  { icon: 'Cog', title: 'Sparepart Berkualitas', text: 'Komponen teruji demi ketahanan jangka panjang agar kendala tidak berulang.' },
-  { icon: 'ShieldCheck', title: 'Garansi Hingga 1 Tahun', text: 'Setiap pekerjaan dilengkapi garansi service hingga 1 tahun sebagai komitmen kualitas kami.' },
-  { icon: 'Receipt', title: 'Estimasi Biaya Transparan', text: 'Estimasi awal via WhatsApp. Biaya final dipastikan jujur setelah pengecekan fisik di lokasi.' },
-  { icon: 'Timer', title: 'Respon Cepat & Sigap', text: 'Setiap panggilan ditanggapi cepat agar mobil segera kembali beroperasi normal.' },
+  { icon: 'MapPin', title: 'Melayani Panggilan', text: 'Memudahkan pelanggan tanpa harus selalu membawa kendaraan ke bengkel.' },
+  { icon: 'MessageCircle', title: 'Pelayanan Ramah', text: 'Mengutamakan komunikasi yang baik dan nyaman dengan pelanggan.' },
+  { icon: 'Search', title: 'Pemeriksaan Kerusakan', text: 'Memeriksa kondisi dinamo sebelum menentukan tindakan perbaikan.' },
+  { icon: 'Wrench', title: 'Pengerjaan Teliti', text: 'Mengutamakan ketelitian dalam proses perbaikan dan pemeriksaan kembali.' },
+  { icon: 'Phone', title: 'Mudah Dihubungi', text: 'Pelanggan dapat menghubungi kami melalui WhatsApp untuk konsultasi dan informasi layanan.' },
 ]
 
-/* ===== DATA: FAQ ===== */
 export const FAQ = [
-  { q: 'Berapa perkiraan biayanya?', a: 'Estimasi awal diberikan via WhatsApp. Biaya final dipastikan setelah inspeksi fisik di lokasi. Pengerjaan hanya dilakukan setelah Anda setuju dengan total biaya.' },
-  { q: 'Perlu beli sparepart sendiri?', a: 'Tidak. Kami menerapkan sistem Terima Beres: semua sparepart dan peralatan sudah kami siapkan. Anda cukup menunggu hasilnya.' },
-  { q: 'Diperbaiki di mana?', a: 'Pengerjaan dilakukan langsung di tempat Anda (rumah/kantor) agar transparan. Anda berhak memantau seluruh proses kerja.' },
-  { q: 'Melayani area mana saja?', a: 'Seluruh wilayah Kota Bandung, Kab. Bandung, dan Cimahi.' },
-  { q: 'Apa spesialisasi kami?', a: 'Sejak 2004 kami fokus pada kelistrikan mobil: Dinamo Starter, Alternator, Extra Fan, dan Wiper.' },
-  { q: 'Jenis mobil apa yang ditangani?', a: 'Berbagai kendaraan, dari mobil Asia hingga Eropa, dengan standar penanganan yang sama.' },
-  { q: 'Apakah ada garansi?', a: 'Ada. Garansi service hingga 1 tahun (sesuai S&K).' },
-  { q: 'Bagaimana jika batal service?', a: 'Jika setelah inspeksi fisik Anda menunda atau membatalkan, dikenakan Biaya Inspeksi & Kunjungan sebagai kompensasi operasional teknis.' },
+  { q: 'Apakah melayani service dinamo panggilan?', a: 'Layanan panggilan tersedia sesuai jangkauan. Hubungi kami melalui WhatsApp dan sampaikan lokasi Anda untuk memastikan ketersediaannya.' },
+  { q: 'Apakah pelanggan bisa datang langsung ke bengkel?', a: 'Bisa. Lokasi bengkel berada di Jl. Ibu Kartini, Cinunuk, Kec. Cileunyi, Kabupaten Bandung, Jawa Barat 40624.' },
+  { q: 'Wilayah mana saja yang dilayani?', a: 'Hubungi kami melalui WhatsApp dan sampaikan lokasi Anda untuk memastikan ketersediaan layanan panggilan.' },
+  { q: 'Bagaimana cara konsultasi?', a: 'Hubungi kami melalui WhatsApp, lalu ceritakan jenis kendaraan dan kendala yang dialami.' },
+  { q: 'Bagaimana cara menemukan lokasi bengkel?', a: 'Tekan tombol Google Maps di halaman ini untuk membuka lokasi dan melihat rute menuju bengkel.' },
 ]
 
-/* ===== DATA: SOP ===== */
 export const SOP = [
-  { title: 'Diagnosa Awal', text: 'Pengecekan dengan multitester/battery tester agar penggantian part tepat sasaran.' },
-  { title: 'Pembongkaran & Penjelasan', text: 'Unit dibongkar hati-hati. Kondisi komponen rusak diperlihatkan sebelum tindakan lanjut.' },
-  { title: 'Perbaikan / Penggantian', text: 'Komponen aus diganti part berkualitas. Debu karbon dan oli dibersihkan.' },
-  { title: 'Pemasangan Presisi', text: 'Kabel dirapikan, baut dikencangkan, soket dikunci sempurna.' },
-  { title: 'Final Check & Serah Terima', text: 'Tes menyeluruh: starter, pengisian alternator, putaran extra fan, atau gerakan wiper.' },
+  { title: 'Hubungi Kami', text: 'Ceritakan masalah atau keluhan kendaraan melalui WhatsApp.' },
+  { title: 'Konsultasi dan Informasi Lokasi', text: 'Sampaikan jenis kendaraan, kendala yang dialami, dan lokasi jika membutuhkan layanan panggilan.' },
+  { title: 'Pemeriksaan Kendaraan', text: 'Dilakukan pemeriksaan untuk mengetahui penyebab kerusakan pada dinamo.' },
+  { title: 'Proses Perbaikan', text: 'Perbaikan dilakukan sesuai kondisi dan kebutuhan kendaraan setelah mendapatkan persetujuan pelanggan.' },
+  { title: 'Pengecekan Hasil Service', text: 'Kendaraan diperiksa kembali untuk memastikan fungsi komponen yang diperbaiki.' },
 ]
 
-/* ===== DATA: GAMBAR (taruh file di /public/images) ===== */
-export const PORTFOLIO = Array.from({ length: 12 }, (_, i) => ({
-  src: `/images/portfolio-${i + 1}.jpg`, alt: `Pengerjaan service dinamo di lokasi pelanggan ${i + 1}`,
-}))
-export const TESTIMONIALS = Array.from({ length: 8 }, (_, i) => ({
-  src: `/images/testimoni-${i + 1}.png`, alt: `Testimoni pelanggan ${i + 1}`,
-}))
-export const HERO_IMAGE = '/images/hero.jpg'
+export const PORTFOLIO = [
+  { src: imageAsset('galeri-bengkel.jpeg'), alt: 'Tampak bengkel dengan mobil di area kerja', title: 'Bengkel' },
+  { src: imageAsset('galeri-kendaraan-01.jpeg'), alt: 'Ruang mesin mobil dengan kap terbuka', title: 'Kap Mesin Terbuka' },
+  { src: imageAsset('galeri-kendaraan-02.jpeg'), alt: 'Mobil berada di bengkel dengan kap mesin terbuka', title: 'Pemeriksaan Mobil' },
+  { src: imageAsset('galeri-ruang-mesin.jpeg'), alt: 'Detail ruang mesin mobil', title: 'Ruang Mesin' },
+  { src: imageAsset('galeri-pemeriksaan.jpeg'), alt: 'Pemeriksaan komponen di ruang mesin mobil', title: 'Pemeriksaan Komponen' },
+  { src: imageAsset('galeri-kendaraan-03.jpeg'), alt: 'Mobil dengan kap terbuka di area bengkel', title: 'Mobil di Bengkel' },
+  { src: imageAsset('galeri-kendaraan-04.jpeg'), alt: 'Kendaraan bak terbuka di area bengkel', title: 'Kendaraan Niaga' },
+]
+
+export const HERO_IMAGE = 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=85'

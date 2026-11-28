@@ -24,14 +24,16 @@ export default function Portfolio() {
   return (
     <section id="portofolio" className="py-24">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionHeading label="Bukti Pengerjaan di Lokasi" title="Portofolio" />
+        <SectionHeading label="Galeri" title="Suasana bengkel dan layanan" text="Foto bengkel dan kendaraan yang dibagikan oleh Service Dinamo Bandung 308." />
 
         <Reveal stagger={0.05} className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
           {PORTFOLIO.map((p, i) => (
             <Item key={p.src}>
-              <button onClick={() => setIndex(i)} aria-label={`Buka ${p.alt}`} className="group relative block aspect-square w-full overflow-hidden rounded-2xl bg-slate-200">
+              <button onClick={() => setIndex(i)} aria-label={`Buka gambar: ${p.title}`} className="group relative block aspect-square w-full overflow-hidden rounded-2xl bg-slate-200">
                 <SafeImage src={p.src} alt={p.alt} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <span className="absolute inset-0 grid place-items-center bg-dnavy/0 text-white opacity-0 transition-all duration-300 group-hover:bg-dnavy/40 group-hover:opacity-100"><Maximize2 size={22} /></span>
+                <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-dnavy/90 to-transparent px-4 pb-4 pt-10 text-left text-sm font-semibold text-white">
+                  {p.title}<Maximize2 size={17} className="opacity-0 transition-opacity group-hover:opacity-100" />
+                </span>
               </button>
             </Item>
           ))}

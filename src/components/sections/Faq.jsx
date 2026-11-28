@@ -11,7 +11,7 @@ export default function Faq() {
   return (
     <section id="faq" className="py-24">
       <div className="mx-auto max-w-3xl px-5">
-        <SectionHeading label="Transparan & Tanpa Ragu" title="Pertanyaan umum" text="Menyerahkan mobil butuh pertimbangan. Berikut jawaban atas pertanyaan yang paling sering diajukan." />
+        <SectionHeading label="Informasi Layanan" title="Pertanyaan umum" text="Temukan jawaban untuk pertanyaan seputar service dan lokasi bengkel." />
         <Reveal stagger={0.06} className="space-y-3">
           {FAQ.map((f, i) => (
             <Item key={f.q}>

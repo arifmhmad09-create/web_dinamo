@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUp, MessageCircle } from 'lucide-react'
 import { waLink } from '../../lib/whatsapp'
 
-/* ===== TOMBOL MELAYANG: Chat Montir + Back to Top ===== */
 export default function FloatingWhatsApp() {
   const [showTop, setShowTop] = useState(false)
   useEffect(() => {
@@ -20,9 +19,9 @@ export default function FloatingWhatsApp() {
             className="grid h-11 w-11 place-items-center rounded-full bg-white text-navy shadow-soft hover:bg-lblue"><ArrowUp size={18} /></motion.a>
         )}
       </AnimatePresence>
-      <motion.a href={waLink()} target="_blank" rel="noopener noreferrer" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 1.2 }}
-        whileHover={{ scale: 1.05 }} className="flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-white shadow-soft">
-        <MessageCircle size={18} /> Chat Montir
+      <motion.a href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat melalui WhatsApp" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 1.2 }}
+        whileHover={{ scale: 1.05 }} className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] p-3 text-sm font-semibold text-white shadow-soft sm:px-5 sm:py-3">
+        <MessageCircle size={18} /> <span className="hidden sm:inline">Chat WhatsApp</span>
       </motion.a>
     </div>
   )

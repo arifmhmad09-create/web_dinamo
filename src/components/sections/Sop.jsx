@@ -7,7 +7,7 @@ export default function Sop() {
   return (
     <section className="bg-dnavy py-24">
       <div className="mx-auto max-w-3xl px-5">
-        <SectionHeading dark label="Prosedur Kerja Terukur" title="Standar pengerjaan" text="Prosedur yang jelas dan terukur untuk menjamin kualitas." />
+        <SectionHeading dark label="Alur Layanan" title="Proses service" text="Langkah yang membantu Anda mengetahui alur konsultasi dan pemeriksaan kendaraan." />
         <Reveal stagger={0.12} className="relative space-y-8 before:absolute before:bottom-2 before:left-[19px] before:top-2 before:w-px before:bg-white/15">
           {SOP.map((s, i) => (
             <Item key={s.title} className="relative flex gap-6">

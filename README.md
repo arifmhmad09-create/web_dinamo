@@ -1,7 +1,7 @@
-# Montir Dinamo Premium (React + Vite + Tailwind + Motion)
+# Service Dinamo Bandung 308
 
-    npm install
-    npm run dev
+Website React + Vite dengan Tailwind CSS, Framer Motion, dan Lucide React.
 
-Taruh gambar di `public/images/`: `hero.jpg`, `portfolio-1..12.jpg`, `testimoni-1..8.png`.
-Semua teks/kontak/link ada di `src/data/site.js`.
+Jalankan `npm install`, lalu `npm run dev` untuk pengembangan. Gunakan `npm run build` untuk membuat build produksi.
+
+Informasi usaha, layanan, FAQ, dan data galeri dikelola di `src/data/site.js`. Logo dan foto galeri tersimpan di `public/images`; perbarui data galeri di `src/data/site.js` jika mengganti foto.

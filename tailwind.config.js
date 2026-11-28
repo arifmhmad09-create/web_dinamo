@@ -4,14 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: '#101D32', dnavy: '#0B1424', brand: '#2563EB',
-        lblue: '#EFF6FF', page: '#F5F7FA', ink: '#172033', muted: '#64748B',
+        navy: '#171717', dnavy: '#111111', brand: '#B45309',
+        lblue: '#FEF3C7', page: '#F7F7F5', ink: '#242424', muted: '#626262',
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         display: ['Sora', '"Plus Jakarta Sans"', 'sans-serif'],
       },
-      boxShadow: { soft: '0 8px 30px -12px rgba(16,29,50,.14)' },
+      boxShadow: { soft: '0 8px 30px -12px rgba(23,23,23,.18)' },
     },
   },
   plugins: [],

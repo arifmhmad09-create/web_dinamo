@@ -1,22 +1,21 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Check, X } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
 import { SERVICES } from '../../data/site'
 import Reveal, { Item } from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
 import WhatsAppButton from '../ui/Button'
 import Icon from '../ui/Icon'
 
-/* ===== SECTION 2: LAYANAN (kartu + modal "Cek Gejala") ===== */
 export default function Services() {
   const [active, setActive] = useState(null)
 
   return (
     <section id="layanan" className="py-24">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionHeading label="Layanan Kami" title="Spesialis kelistrikan mobil" text="Empat komponen yang paling sering bermasalah, kami tangani langsung di lokasi Anda." />
+        <SectionHeading label="Layanan Kami" title="Pemeriksaan dan perbaikan dinamo kendaraan" text="Hubungi kami untuk konsultasi dan informasi service." />
 
-        <Reveal stagger={0.1} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal stagger={0.1} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s) => (
             <Item key={s.id}>
               <motion.article whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }}
@@ -28,7 +27,7 @@ export default function Services() {
                 <h3 className="font-display text-lg font-semibold text-navy">{s.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.short}</p>
                 <button onClick={() => setActive(s)} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
-                  Cek Gejala <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                  Detail layanan <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
                 </button>
               </motion.article>
             </Item>
@@ -60,13 +59,7 @@ function ServiceModal({ service, onClose }) {
               <button onClick={onClose} aria-label="Tutup" className="rounded-full p-1.5 text-muted hover:bg-page"><X size={20} /></button>
             </div>
             {service.about.map((p, i) => <p key={i} className="mb-3 leading-relaxed text-muted">{p}</p>)}
-            <p className="mb-3 mt-6 text-sm font-semibold text-navy">Gejala yang perlu diperhatikan</p>
-            <ul className="space-y-2.5">
-              {service.symptoms.map((t) => (
-                <li key={t} className="flex gap-3 text-sm"><Check size={18} className="mt-0.5 shrink-0 text-brand" />{t}</li>
-              ))}
-            </ul>
-            <WhatsAppButton className="mt-8 w-full" message={`Halo Kang, saya ingin tanya service ${service.title}. Mobil saya ada kendala, bisa bantu?`}>Konsultasi via WhatsApp</WhatsAppButton>
+            <WhatsAppButton className="mt-8 w-full">Konsultasi via WhatsApp</WhatsAppButton>
           </motion.div>
         </motion.div>
       )}

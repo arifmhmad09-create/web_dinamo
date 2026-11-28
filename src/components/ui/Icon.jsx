@@ -1,7 +1,21 @@
-import * as Lucide from 'lucide-react'
+import {
+  BatteryCharging,
+  Cable,
+  Cog,
+  Gauge,
+  MapPin,
+  MapPinned,
+  MessageCircle,
+  Phone,
+  Search,
+  Store,
+  Wrench,
+  Zap,
+} from 'lucide-react'
 
-/* Render ikon Lucide dari nama string (dipakai oleh data/site.js) */
+const icons = { BatteryCharging, Cable, Cog, Gauge, MapPin, MapPinned, MessageCircle, Phone, Search, Store, Wrench, Zap }
+
 export default function Icon({ name, ...props }) {
-  const C = Lucide[name] || Lucide.Wrench
-  return <C {...props} />
+  const IconComponent = icons[name] || Wrench
+  return <IconComponent {...props} />
 }

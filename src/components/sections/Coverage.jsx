@@ -1,35 +1,23 @@
-import { Clock, Instagram, MapPin, Music2, Phone } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import { SITE } from '../../data/site'
-import { waLink } from '../../lib/whatsapp'
 import Reveal from '../ui/Reveal'
 
-/* ===== SECTION 10: JANGKAUAN LAYANAN + GOOGLE MAPS ===== */
 export default function Coverage() {
-  const rows = [
-    { icon: MapPin, text: SITE.area },
-    { icon: Clock, text: SITE.hours },
-    { icon: Phone, text: SITE.phone, href: waLink() },
-    { icon: Instagram, text: SITE.instagram.label, href: SITE.instagram.url },
-    { icon: Music2, text: SITE.tiktok.label, href: SITE.tiktok.url },
-  ]
   return (
-    <section id="jangkauan" className="bg-white py-24">
+    <section id="lokasi" className="py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2">
         <Reveal variant="left">
-          <p className="mb-3 text-sm font-semibold text-brand">Jangkauan</p>
-          <h2 className="font-display text-3xl font-semibold tracking-tight text-navy sm:text-4xl">Jangkauan layanan</h2>
-          <ul className="mt-8 space-y-4">
-            {rows.map(({ icon: I, text, href }) => (
-              <li key={text} className="flex items-center gap-3.5">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-lblue text-brand"><I size={18} /></span>
-                {href ? <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium hover:text-brand">{text}</a> : <span className="font-medium">{text}</span>}
-              </li>
-            ))}
-          </ul>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-brand">Lokasi Bengkel & Area Layanan</p>
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-navy sm:text-4xl">Temukan bengkel kami di Cinunuk</h2>
+          <p className="mt-5 leading-relaxed text-muted">{SITE.address}</p>
+          <p className="mt-4 leading-relaxed text-muted">{SITE.area}</p>
+          <a href={SITE.gmaps} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-amber-800">
+            <MapPin size={18} /> Lihat Rute di Google Maps
+          </a>
         </Reveal>
         <Reveal variant="right">
-          <iframe title="Lokasi Service Dinamo Panggilan" src={SITE.mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen
-            className="h-[380px] w-full rounded-3xl border border-slate-200" />
+          <iframe title="Peta lokasi bengkel Service Dinamo Bandung 308 di Cinunuk" src={SITE.mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen
+            className="h-72 w-full rounded-3xl border border-slate-200 sm:h-[380px]" />
         </Reveal>
       </div>
     </section>
